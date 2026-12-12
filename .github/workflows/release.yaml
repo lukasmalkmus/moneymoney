@@ -4,8 +4,9 @@ on:
   push:
     tags: ["v*"]
 
+# Least privilege: only the job that publishes the release can write.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -43,6 +44,8 @@ jobs:
   release:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
